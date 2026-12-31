@@ -45,6 +45,7 @@ ol, ul, dl { margin: 0; }
 
 figure { margin: 0 0 1.75rem; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--rule); }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 1.0625rem; line-height: 1.4; }
 
 footer { margin-top: 3rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; text-align: center; }

@@ -6,7 +6,7 @@
 @font-face { font-family: "EB Garamond"; font-weight: 600; font-display: swap; src: url(fonts/eb-garamond-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "EB Garamond"; font-weight: 600; font-display: swap; src: url(fonts/eb-garamond-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
 
-:root { --ink: #1a1a1a; --muted: #595959; --rule: #b5b5b5; --link: #1c3f7c; --visited: #5a3472; }
+:root { --ink: #1a1a1a; --muted: #595959; --rule: #b5b5b5; --link: #1c3f7c; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
 body {
@@ -16,7 +16,6 @@ body {
   font-variant-numeric: oldstyle-nums; overflow-wrap: break-word;
 }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-a:visited { color: var(--visited); }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 p { margin: 0 0 0.8em; }
 
@@ -30,6 +29,9 @@ nav a:hover { text-decoration: underline; }
 .intro { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; align-items: start; }
 .intro img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); padding: 5px; }
 .position { margin-bottom: 1.1em; }
+.contact { display: grid; grid-template-columns: max-content 1fr; gap: 0.1rem 1.25rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.contact dt { color: var(--muted); }
+.contact dd { margin: 0; }
 
 h2 { margin: 2.4rem 0 0.9rem; padding-bottom: 0.15rem; border-bottom: 1px solid var(--rule); font-size: 1.45rem; font-weight: 400; font-variant-caps: small-caps; letter-spacing: 0.02em; }
 ol, ul, dl { margin: 0; }

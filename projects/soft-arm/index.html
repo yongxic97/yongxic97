@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foam-embedded soft robotic arm – Yongxi Cao</title>
+<meta name="description" content="A pneumatic soft robotic arm with embedded memory foam that damps oscillation, and learning-based inverse kinematics. Videos, paper and code.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Foam-Embedded Soft Robotic Arm</h1>
+  <nav aria-label="Site">
+    <a href="../../#projects">Back to Yongxi Cao’s homepage</a>
+  </nav>
+</header>
+
+<main>
+<p>Southern University of Science and Technology, 2021–2023. I co-led the project, advised by Zheng Wang and Sicong Liu.</p>
+
+<p>Soft robotic arms built from pneumatic bellows are highly elastic, so they oscillate when disturbed and are hard to model precisely. We embedded memory foam in the joints of the arm to damp the oscillation. With the foam, the arm settles within 0.4 seconds after an external force.</p>
+
+<p>For control, we trained an LSTM network to model the inverse kinematics from limited data, using an iterative self-improving learning scheme. Trajectory errors stay within 10% of the workspace radius.</p>
+
+<p>I wrote major parts of the model learning and low-level control code, built prototypes, ran the first round of experiments, and wrote parts of the paper.</p>
+
+<h2>Videos</h2>
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="paper-video.jpg" aria-label="Paper video">
+    <source src="paper-video.mp4" type="video/mp4">
+    <a href="paper-video.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>Paper video (55 s, silent): response to external forces with and without foam, actuation in three degrees of freedom, and trajectory tracking over learning rounds.</figcaption>
+</figure>
+<figure>
+  <video controls playsinline preload="none" width="1280" height="720" poster="docking.jpg" aria-label="Docking demonstration">
+    <source src="docking.mp4" type="video/mp4">
+    <a href="docking.mp4">Download the video (MP4)</a>
+  </video>
+  <figcaption>Prototype demonstration (22 s, silent): the arm bends to dock its end effector with a socket. The right side shows a close-up view.</figcaption>
+</figure>
+
+<h2>Paper</h2>
+<p><span class="title">Foam-Embedded Soft Robotic Joint With Inverse Kinematic Modeling by Iterative Self-Improving Learning</span><br>
+Anlun Huang*, <span class="me">Yongxi Cao</span>*, Jiajie Guo*, Zhonggui Fang, Yinyin Su, Sicong Liu, Juan Yi, Hongqiang Wang, Jian S. Dai, Zheng Wang (*equal contribution)<br>
+<em>IEEE Robotics and Automation Letters</em>, 9(2):1756–1763, 2024. <a href="https://doi.org/10.1109/LRA.2024.3349831">DOI</a>, <a href="https://github.com/yongxic97/soft_robot_arm">code</a></p>
+</main>
+
+<footer><a href="../../">Yongxi Cao</a>, Aalto University</footer>
+</body>
+</html>

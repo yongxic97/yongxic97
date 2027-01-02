@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music – Yongxi Cao</title>
+<meta name="description" content="Piano recordings by Yongxi Cao.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../academic/assets/style.css?v=52e91287">
+</head>
+<body>
+
+<header>
+  <h1>Music</h1>
+  <nav aria-label="Site">
+    <a href="../">Back to Yongxi Cao’s homepage</a>
+  </nav>
+</header>
+
+<main>
+<h2>Piano</h2>
+
+<!-- Newest first. To add a video from Google Drive, replace "Video to be added" with the block
+     below and fill in FILE_ID (twice). Add class="portrait" to the iframe for an upright video.
+
+<details>
+  <summary>Play video</summary>
+  <iframe data-src="https://drive.google.com/file/d/FILE_ID/preview" title="Composer, piece" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <p><a href="https://drive.google.com/file/d/FILE_ID/view">Open in Google Drive</a></p>
+</details>
+-->
+
+<section class="piece">
+  <p><span class="title">Waltz in C-sharp minor, Op. 64 No. 2</span><br>
+    Frédéric Chopin, recorded in 2020</p>
+  <p>Video to be added</p>
+</section>
+
+<section class="piece">
+  <p><span class="title">Ballade No. 1 in G minor, Op. 23</span><br>
+    Frédéric Chopin, recorded in 2020</p>
+  <p>Video to be added</p>
+</section>
+</main>
+
+<footer><a href="../">Yongxi Cao</a></footer>
+
+<script>
+// Load a player only when it is opened, and stop it when it is closed.
+document.querySelectorAll(".piece details").forEach(function (d) {
+  var f = d.querySelector("iframe");
+  d.addEventListener("toggle", function () {
+    if (d.open) f.src = f.dataset.src; else f.removeAttribute("src");
+  });
+});
+</script>
+</body>
+</html>

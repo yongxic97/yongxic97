@@ -1,4 +1,4 @@
-/* Typeset like a printed article: one serif family, black on white, hairline rules. */
+/* Typeset like a 17th-century book of mechanics: one serif family, black ink with red, engraved figures in fig/. */
 @font-face { font-family: "EB Garamond"; font-weight: 400; font-display: swap; src: url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "EB Garamond"; font-weight: 400; font-display: swap; src: url(fonts/eb-garamond-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
 @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
@@ -6,7 +6,7 @@
 @font-face { font-family: "EB Garamond"; font-weight: 600; font-display: swap; src: url(fonts/eb-garamond-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "EB Garamond"; font-weight: 600; font-display: swap; src: url(fonts/eb-garamond-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
 
-:root { --ink: #1a1a1a; --muted: #595959; --rule: #b5b5b5; --link: #1c3f7c; }
+:root { --ink: #1d1a16; --muted: #655c50; --rule: #8d8578; --link: #98241a; --red: #a5281b; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
 body {
@@ -73,3 +73,39 @@ footer { margin-top: 3rem; padding-top: 0.7rem; border-top: 1px solid var(--rule
   .dated dt img { width: 9rem; margin: 0.25rem 0 0.4rem; }
 }
 @media print { nav { display: none; } body { max-width: none; padding: 0; font-size: 11pt; } a { color: inherit; } }
+
+/* ---- Treatise style: plates, red titles, figures per section ---- */
+body { background: #fdfcf7; padding-top: 2.5rem; }
+header { border: 0; padding: 0; margin-bottom: 2.2rem; }
+header::before { content: ""; display: block; aspect-ratio: 720 / 260; margin-bottom: 1.6rem; background: url(fig/plate-academic.svg) center / 100% 100% no-repeat; }
+.home header::before { background-image: url(fig/plate-home.svg); }
+.music header::before { background-image: url(fig/plate-music.svg); }
+h1 { color: var(--red); font-size: 3.5rem; letter-spacing: .01em; text-wrap: balance; }
+nav { margin-top: 1rem; padding: .3rem 0; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); }
+h2 { margin: 3rem 0 1.1rem; padding: .7rem 0 0; border: 0; border-top: 3px double var(--ink); font-size: 1.7rem; line-height: 1.2; text-align: center; }
+
+/* Large red initial, as in a printed book */
+.position + p::first-letter, .music main > p:first-child::first-letter { float: left; margin: .06em .12em 0 0; color: var(--red); font-size: 4.9rem; line-height: .74; }
+
+.intro img { border: 1px solid var(--ink); padding: 4px; outline: 2px solid var(--ink); outline-offset: 2px; margin: 4px; width: calc(100% - 8px); }
+.contact { border-top: 1px solid var(--ink); }
+.dated dt img, .piece img, video, .piece iframe { border-color: var(--ink); }
+footer { border: 0; }
+body::after { content: ""; display: block; height: 7.5rem; margin-top: 1.5rem; background: url(fig/epicycle.svg) center / contain no-repeat; }
+
+/* A figure for each section: in the margin where there is room, otherwise above the heading */
+section[id] { position: relative; }
+#research { --fig: url(fig/search.svg); } #publications { --fig: url(fig/fan.svg); } #education { --fig: url(fig/hexagon.svg); }
+#projects { --fig: url(fig/arm.svg); } #teaching { --fig: url(fig/pendulum.svg); }
+:is(#research, #publications, #education, #projects, #teaching) > h2::before { content: ""; display: block; height: 6.5rem; margin: .4rem 0 .7rem; background: var(--fig) center / contain no-repeat; }
+@media (min-width: 74rem) {
+  :is(#research, #publications, #education, #projects, #teaching) > h2::before { position: absolute; top: 0; left: -12.5rem; width: 10rem; height: 9.4rem; margin: 0; background-position: center top; }
+}
+@media (max-width: 38rem) {
+  body { padding-top: 1.15rem; }
+  header::before { margin-bottom: 1.1rem; }
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 1.5rem; }
+  .intro img { width: 11.5rem; margin: 4px auto; }
+}
+@media print { header::before, body::after, h2::before { display: none !important; } }

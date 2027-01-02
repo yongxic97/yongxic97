@@ -51,11 +51,13 @@ figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 1.0625rem; line-height: 1.4; }
 
 /* Videos on the music page */
-.piece { margin-bottom: 0.9rem; }
+.piece { display: flow-root; margin-bottom: 1.1rem; }
+.piece img { float: left; width: 88px; height: 88px; margin: 0.2rem 1rem 0 0; cursor: pointer; }
 .piece p { margin: 0; }
 .piece summary { width: max-content; padding: 0.25rem 0; color: var(--link); cursor: pointer; }
+.piece > p, .piece summary { margin-left: 104px; }
 .piece summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.piece iframe { display: block; width: 100%; aspect-ratio: 4 / 3; margin: 0.4rem 0; border: 1px solid var(--rule); background: #000; }
+.piece iframe { display: block; clear: left; width: 100%; aspect-ratio: 4 / 3; margin: 0.4rem 0; border: 1px solid var(--rule); background: #000; }
 .piece .portrait { max-width: 21rem; aspect-ratio: 9 / 16; }
 
 footer { margin-top: 3rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; text-align: center; }
